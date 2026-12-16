@@ -147,14 +147,14 @@
               {% endif %}
             </li>
 
+            {% if pages.subscribe_page %}
+              <li class="header-page-link"><a href="{{ pages.subscribe_page.url }}">{{ t['navigation.subscribe'] }}</a></li>
+            {% endif %}
+
             {% if theme.nav_page_display == 'all' or theme.nav_page_display == 'pages_only' %}
               {% for custom_page in pages.custom_pages limit: theme.nav_items %}
               <li class="header-page-link">{{ custom_page | link_to }}</li>
               {% endfor %}
-            {% endif %}
-
-            {% if pages.subscribe_page %}
-              <li class="header-page-link"><a href="{{ pages.subscribe_page.url }}">{{ t['navigation.subscribe'] }}</a></li>
             {% endif %}
 
             {% if theme.nav_page_display == 'all' or theme.nav_page_display == 'contact_only' %}
@@ -487,16 +487,15 @@
               {% for category in categories.active %}
                 <li>{{ category | link_to }}</li>
               {% endfor %}
+              {% if pages.subscribe_page %}
+                <li class="artist-support"><a href="{{ pages.subscribe_page.url }}">{{ t['navigation.subscribe'] }}</a></li>
+              {% endif %}
             </ul>
           </nav>
 
-          {% if theme.nav_page_display != "none" or pages.subscribe_page %}
+          {% if theme.nav_page_display != "none" %}
             <nav aria-label="Pages">
               <ul class="mobile-navigation__links mobile-navigation__links--with-divider">
-                {% if pages.subscribe_page %}
-                  <li class="artist-support"><a href="{{ pages.subscribe_page.url }}">{{ t['navigation.subscribe'] }}</a></li>
-                {% endif %}
-
                 {% if theme.nav_page_display == "all" or theme.nav_page_display == "pages_only" %}
                   {% for custom_page in pages.custom_pages limit: theme.nav_items_footer %}
                     <li>{{ custom_page | link_to }}</li>
